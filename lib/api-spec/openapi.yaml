@@ -3,20 +3,31 @@ info:
   # Do not change the title, if the title changes, the import paths will be broken
   title: Api
   version: 0.1.0
-  description: API specification
+  description: LifeGuard AI - Emergency Response API
 servers:
   - url: /api
     description: Base API path
 tags:
   - name: health
     description: Health operations
+  - name: auth
+    description: User authentication
+  - name: users
+    description: User profile management
+  - name: emergency
+    description: Emergency SOS and analysis
+  - name: contacts
+    description: Emergency contacts
+  - name: services
+    description: Nearby emergency services
+  - name: admin
+    description: Admin dashboard
 paths:
   /healthz:
     get:
       operationId: healthCheck
       tags: [health]
       summary: Health check
-      description: Returns server health status
       responses:
         "200":
           description: Healthy
@@ -24,6 +35,256 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/HealthStatus"
+
+  /users/me:
+    get:
+      operationId: getMyProfile
+      tags: [users]
+      summary: Get current user profile
+      responses:
+        "200":
+          description: User profile
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/User"
+        "401":
+          description: Unauthorized
+    put:
+      operationId: updateMyProfile
+      tags: [users]
+      summary: Update current user profile
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/UserUpdate"
+      responses:
+        "200":
+          description: Updated user profile
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/User"
+
+  /emergency/sos:
+    post:
+      operationId: triggerSos
+      tags: [emergency]
+      summary: Trigger SOS emergency alert
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/SosInput"
+      responses:
+        "201":
+          description: SOS triggered
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/EmergencyLog"
+
+  /emergency/analyze:
+    post:
+      operationId: analyzeEmergency
+      tags: [emergency]
+      summary: AI analysis of emergency description
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/EmergencyAnalysisInput"
+      responses:
+        "200":
+          description: AI emergency analysis result
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/EmergencyAnalysis"
+
+  /emergency/history:
+    get:
+      operationId: getEmergencyHistory
+      tags: [emergency]
+      summary: Get emergency history for current user
+      responses:
+        "200":
+          description: List of emergency logs
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/EmergencyLog"
+
+  /emergency/{id}:
+    get:
+      operationId: getEmergency
+      tags: [emergency]
+      summary: Get a single emergency log
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: Emergency log
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/EmergencyLog"
+
+  /contacts:
+    get:
+      operationId: getContacts
+      tags: [contacts]
+      summary: Get emergency contacts for current user
+      responses:
+        "200":
+          description: List of emergency contacts
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/EmergencyContact"
+    post:
+      operationId: createContact
+      tags: [contacts]
+      summary: Add an emergency contact
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/ContactInput"
+      responses:
+        "201":
+          description: Created contact
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/EmergencyContact"
+
+  /contacts/{id}:
+    put:
+      operationId: updateContact
+      tags: [contacts]
+      summary: Update an emergency contact
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/ContactInput"
+      responses:
+        "200":
+          description: Updated contact
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/EmergencyContact"
+    delete:
+      operationId: deleteContact
+      tags: [contacts]
+      summary: Delete an emergency contact
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "204":
+          description: Deleted
+
+  /services/nearby:
+    get:
+      operationId: getNearbyServices
+      tags: [services]
+      summary: Get nearby emergency services
+      parameters:
+        - name: lat
+          in: query
+          required: true
+          schema:
+            type: number
+        - name: lng
+          in: query
+          required: true
+          schema:
+            type: number
+        - name: type
+          in: query
+          required: false
+          schema:
+            type: string
+            enum: [hospital, police, fire, ambulance, all]
+      responses:
+        "200":
+          description: Nearby emergency services
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/NearbyService"
+
+  /admin/stats:
+    get:
+      operationId: getAdminStats
+      tags: [admin]
+      summary: Get admin dashboard statistics
+      responses:
+        "200":
+          description: Dashboard statistics
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/AdminStats"
+
+  /admin/users:
+    get:
+      operationId: getAdminUsers
+      tags: [admin]
+      summary: Get all users (admin)
+      responses:
+        "200":
+          description: List of users
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/User"
+
+  /admin/emergencies:
+    get:
+      operationId: getAdminEmergencies
+      tags: [admin]
+      summary: Get all emergencies (admin)
+      responses:
+        "200":
+          description: List of emergency logs
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/EmergencyLog"
+
 components:
   schemas:
     HealthStatus:
@@ -34,3 +295,240 @@ components:
       required:
         - status
 
+    User:
+      type: object
+      properties:
+        id:
+          type: integer
+        clerkId:
+          type: string
+        fullName:
+          type: ["string", "null"]
+        email:
+          type: string
+        phone:
+          type: ["string", "null"]
+        bloodGroup:
+          type: ["string", "null"]
+        address:
+          type: ["string", "null"]
+        medicalConditions:
+          type: ["string", "null"]
+        allergies:
+          type: ["string", "null"]
+        isAdmin:
+          type: boolean
+        createdAt:
+          type: string
+      required:
+        - id
+        - clerkId
+        - email
+        - isAdmin
+        - createdAt
+
+    UserUpdate:
+      type: object
+      properties:
+        fullName:
+          type: string
+        phone:
+          type: string
+        bloodGroup:
+          type: string
+        address:
+          type: string
+        medicalConditions:
+          type: string
+        allergies:
+          type: string
+
+    EmergencyContact:
+      type: object
+      properties:
+        id:
+          type: integer
+        userId:
+          type: integer
+        name:
+          type: string
+        phone:
+          type: string
+        relationship:
+          type: ["string", "null"]
+        email:
+          type: ["string", "null"]
+      required:
+        - id
+        - userId
+        - name
+        - phone
+
+    ContactInput:
+      type: object
+      properties:
+        name:
+          type: string
+          minLength: 1
+        phone:
+          type: string
+          minLength: 1
+        relationship:
+          type: string
+        email:
+          type: string
+      required:
+        - name
+        - phone
+
+    SosInput:
+      type: object
+      properties:
+        latitude:
+          type: number
+        longitude:
+          type: number
+        emergencyType:
+          type: string
+          enum: [medical, accident, fire, crime, natural_disaster, unknown]
+        description:
+          type: ["string", "null"]
+      required:
+        - latitude
+        - longitude
+        - emergencyType
+
+    EmergencyLog:
+      type: object
+      properties:
+        id:
+          type: integer
+        userId:
+          type: integer
+        emergencyType:
+          type: string
+        status:
+          type: string
+        latitude:
+          type: ["number", "null"]
+        longitude:
+          type: ["number", "null"]
+        description:
+          type: ["string", "null"]
+        aiAnalysis:
+          type: ["string", "null"]
+        trackingToken:
+          type: ["string", "null"]
+        resolvedAt:
+          type: ["string", "null"]
+        createdAt:
+          type: string
+        userName:
+          type: ["string", "null"]
+      required:
+        - id
+        - userId
+        - emergencyType
+        - status
+        - createdAt
+
+    EmergencyAnalysisInput:
+      type: object
+      properties:
+        description:
+          type: string
+          minLength: 1
+        latitude:
+          type: ["number", "null"]
+        longitude:
+          type: ["number", "null"]
+      required:
+        - description
+
+    EmergencyAnalysis:
+      type: object
+      properties:
+        emergencyType:
+          type: string
+          enum: [medical, accident, fire, crime, natural_disaster, unknown]
+        severity:
+          type: string
+          enum: [low, medium, high, critical]
+        immediateActions:
+          type: array
+          items:
+            type: string
+        safetyInstructions:
+          type: array
+          items:
+            type: string
+        recommendedServices:
+          type: array
+          items:
+            type: string
+        summary:
+          type: string
+      required:
+        - emergencyType
+        - severity
+        - immediateActions
+        - safetyInstructions
+        - recommendedServices
+        - summary
+
+    NearbyService:
+      type: object
+      properties:
+        id:
+          type: string
+        name:
+          type: string
+        type:
+          type: string
+          enum: [hospital, police, fire, ambulance]
+        address:
+          type: ["string", "null"]
+        phone:
+          type: ["string", "null"]
+        latitude:
+          type: number
+        longitude:
+          type: number
+        distanceKm:
+          type: number
+        estimatedMinutes:
+          type: ["integer", "null"]
+      required:
+        - id
+        - name
+        - type
+        - latitude
+        - longitude
+        - distanceKm
+
+    AdminStats:
+      type: object
+      properties:
+        totalUsers:
+          type: integer
+        totalEmergencies:
+          type: integer
+        activeAlerts:
+          type: integer
+        emergenciesToday:
+          type: integer
+        byType:
+          type: object
+          additionalProperties:
+            type: integer
+        recentEmergencies:
+          type: array
+          items:
+            $ref: "#/components/schemas/EmergencyLog"
+      required:
+        - totalUsers
+        - totalEmergencies
+        - activeAlerts
+        - emergenciesToday
+        - byType
+        - recentEmergencies

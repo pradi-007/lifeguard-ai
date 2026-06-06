@@ -1,0 +1,391 @@
+Act as an elite team of Senior Full-Stack Developers, AI Engineers, UI/UX Designers, Mobile App Developers, DevOps Engineers, Cybersecurity Engineers, and Product Managers.
+
+Build a COMPLETE HACKATHON-WINNING PROJECT called:
+
+🚨 LifeGuard AI – Smart Emergency Response & Accident Detection System
+
+The goal is to create a production-ready AI-powered emergency assistance platform that can save lives during accidents, medical emergencies, crimes, fires, and natural disasters.
+
+==================================================
+PROJECT OBJECTIVE
+==================================================
+
+Develop a modern web application and Progressive Web App (PWA) that:
+
+• Detects emergencies
+• Sends SOS alerts
+• Shares live GPS location
+• Uses AI to understand emergencies
+• Provides voice-based assistance
+• Finds nearby hospitals, ambulances, and police stations
+• Works on mobile devices
+• Can be deployed with a public URL
+
+The project should look like a startup-level product ready for investors and hackathon judges.
+
+==================================================
+TECH STACK
+==================================================
+
+Frontend:
+- React.js
+- Bootstrap 5
+- HTML5
+- CSS3
+- JavaScript
+- Responsive Design
+- PWA Support
+
+Backend:
+- Node.js
+- Express.js
+
+Database:
+- MongoDB Atlas
+
+Authentication:
+- JWT Authentication
+- Google OAuth Login
+- Email Login
+
+AI:
+- Gemini API Integration
+- Voice Recognition
+- Emergency Classification AI
+- Multilingual AI Support
+
+Maps:
+- Google Maps API
+- Geolocation API
+- Live GPS Tracking
+
+Notifications:
+- Firebase Cloud Messaging
+- Email Alerts
+- SMS Integration
+
+Deployment:
+- Frontend → Vercel
+- Backend → Render
+- Database → MongoDB Atlas
+
+==================================================
+CORE FEATURES
+==================================================
+
+1. USER AUTHENTICATION
+
+Create:
+- User Registration
+- User Login
+- Google Sign In
+- Forgot Password
+- Reset Password
+- Secure JWT Sessions
+
+==================================================
+2. USER PROFILE
+==================================================
+
+Store:
+
+- Full Name
+- Email
+- Phone Number
+- Blood Group
+- Address
+- Medical Conditions
+- Allergies
+- Emergency Contacts
+- Profile Picture
+
+==================================================
+3. SOS EMERGENCY SYSTEM
+==================================================
+
+Create a large emergency button.
+
+When pressed:
+
+- Send SOS alert
+- Send GPS coordinates
+- Send live tracking link
+- Notify emergency contacts
+- Save emergency log
+
+==================================================
+4. AI EMERGENCY ANALYSIS
+==================================================
+
+User can type or speak:
+
+Examples:
+
+"I met with an accident"
+
+"My friend fainted"
+
+"There is a fire nearby"
+
+"Someone is attacking me"
+
+AI should classify:
+
+- Medical Emergency
+- Accident
+- Fire
+- Crime
+- Natural Disaster
+
+AI should provide:
+
+- Immediate guidance
+- Safety instructions
+- Recommended actions
+
+==================================================
+5. VOICE ASSISTANT
+==================================================
+
+Support:
+
+English
+Hindi
+Kannada
+
+Voice Commands:
+
+"Help me"
+
+"Call ambulance"
+
+"Send SOS"
+
+"Find nearest hospital"
+
+"Share my location"
+
+==================================================
+6. LIVE GPS TRACKING
+==================================================
+
+Display:
+
+- Current Location
+- Live Coordinates
+- Live Map
+- Emergency Route
+
+Generate:
+
+- Shareable Tracking URL
+
+==================================================
+7. EMERGENCY SERVICES LOCATOR
+==================================================
+
+Find Nearby:
+
+- Hospitals
+- Police Stations
+- Ambulance Services
+- Fire Stations
+
+Display:
+
+- Distance
+- Estimated Arrival Time
+- Contact Number
+- Directions
+
+==================================================
+8. ADMIN PANEL
+==================================================
+
+Admin Dashboard:
+
+- Total Users
+- Total Emergencies
+- Active Alerts
+- Emergency Analytics
+- Location Heatmaps
+- User Management
+- Emergency Logs
+
+==================================================
+9. NOTIFICATION SYSTEM
+==================================================
+
+Implement:
+
+- Email Alerts
+- SMS Alerts
+- Push Notifications
+- Emergency Broadcast Messages
+
+==================================================
+10. SECURITY
+==================================================
+
+Implement:
+
+- JWT Security
+- Password Hashing
+- Input Validation
+- Rate Limiting
+- Helmet Security
+- CORS Protection
+- MongoDB Injection Prevention
+
+==================================================
+DATABASE DESIGN
+==================================================
+
+Generate complete MongoDB Atlas schema.
+
+Collections:
+
+Users
+EmergencyContacts
+EmergencyLogs
+Hospitals
+PoliceStations
+Notifications
+Admins
+
+Include:
+
+- Relationships
+- Validation Rules
+- Indexes
+- Sample Data
+
+==================================================
+REST API
+==================================================
+
+Create complete REST APIs.
+
+Authentication APIs
+
+POST /register
+POST /login
+POST /forgot-password
+
+User APIs
+
+GET /profile
+PUT /profile
+
+Emergency APIs
+
+POST /sos
+GET /emergency-history
+
+Location APIs
+
+GET /nearby-hospitals
+GET /nearby-police
+
+Admin APIs
+
+GET /dashboard
+GET /users
+GET /emergencies
+
+Provide:
+
+- Request Examples
+- Response Examples
+- Error Responses
+
+==================================================
+UI/UX DESIGN
+==================================================
+
+Design Requirements:
+
+- Premium Startup Look
+- iQOO Inspired Theme
+- Modern Dashboard
+- Glassmorphism Effects
+- Animations
+- Mobile First
+- Dark Mode
+- Accessibility Support
+
+Generate:
+
+- Complete UI Components
+- Landing Page
+- Dashboard
+- Login Page
+- Registration Page
+- SOS Screen
+- Admin Dashboard
+
+==================================================
+PROJECT STRUCTURE
+==================================================
+
+Generate full folder structure.
+
+frontend/
+backend/
+database/
+docs/
+
+==================================================
+DEPLOYMENT
+==================================================
+
+Generate:
+
+vercel.json
+render.yaml
+.env.example
+
+Provide step-by-step deployment instructions.
+
+Frontend Deployment:
+Vercel
+
+Backend Deployment:
+Render
+
+Database:
+MongoDB Atlas
+
+==================================================
+BONUS FEATURES
+==================================================
+
+Include:
+
+- Offline Emergency Mode
+- PWA Installation
+- AI Risk Prediction
+- Family Tracking
+- Emergency Chatbot
+- Emergency Health Card QR Code
+- Dark/Light Theme Switch
+- Emergency History Analytics
+
+==================================================
+FINAL OUTPUT
+==================================================
+
+Generate:
+
+1. Complete Frontend Source Code
+2. Complete Backend Source Code
+3. MongoDB Database Schema
+4. API Documentation
+5. Folder Structure
+6. README.md
+7. Deployment Guide
+8. Test Data
+9. Environment Variables
+10. Production Ready Setup
+
+The application must be hackathon-ready, scalable, secure, modern, mobile-friendly, visually impressive, and capable of being deployed to a public URL.
